@@ -97,7 +97,7 @@ with pd.ExcelWriter("output/pd_model_results.xlsx", engine="openpyxl") as xw:
 fig, ax = plt.subplots(1, 2, figsize=(10, 4))
 for name, p in [("Scorecard", p_lr), ("Gradient boosting", p_gb)]:
     f, t, _ = roc_curve(yte, p); ax[0].plot(f, t, label=f"{name} AUC {res.loc['AUC', 'Logistic WoE scorecard' if name=='Scorecard' else name]:.3f}")
-ax[0].plot([0, 1], [0, 1], "k--", lw=0.8); ax[0].set_title("ROC (test set)"); ax[0].legend()
+ax[0].plot([0, 1], [0, 1], "k--", lw=0.8); ax[0].set_title("ROC (test set)"); ax[0].set_xlabel("False positive rate"); ax[0].set_ylabel("True positive rate"); ax[0].legend()
 ax[1].plot(cal["predicted_pd"], cal["observed_default"], "o-"); ax[1].plot([0, 0.8], [0, 0.8], "k--", lw=0.8)
 ax[1].set_title("Calibration by decile"); ax[1].set_xlabel("Predicted PD"); ax[1].set_ylabel("Observed default rate")
 fig.tight_layout(); fig.savefig("output/roc_calibration.png", dpi=150)
